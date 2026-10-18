@@ -1,0 +1,219 @@
+
+.pagina {
+  width: 100%;
+}
+
+.cabecalho {
+  background-color: #faf7ff;
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cabecalho h2 {
+  color: #51336e;
+}
+
+.cabecalho nav {
+  display: flex;
+  gap: 30px;
+}
+
+.cabecalho a {
+  color: #51336e;
+  text-decoration: none;
+}
+
+.cabecalho a:hover {
+  color: #9869c5;
+}
+
+.apresentacao {
+  background-color: #f1e9fa;
+  padding: 100px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.texto-apresentacao {
+  max-width: 600px;
+}
+
+.destaque {
+  color: #9062b7;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.texto-apresentacao h1 {
+  font-size: 55px;
+  color: #44265f;
+  margin-bottom: 25px;
+}
+
+.texto-apresentacao > p:not(.destaque) {
+  color: #69577a;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.botao {
+  display: inline-block;
+  background-color: #603b83;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.botao:hover {
+  background-color: #8154aa;
+}
+
+.foto {
+  width: 300px;
+  height: 360px;
+  background-color: #ddc9ed;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #674584;
+  flex-shrink: 0;
+}
+
+.sobre {
+  padding: 90px 15%;
+  background-color: #faf7ff;
+}
+
+.sobre h2,
+.trajetoria h2 {
+  color: #44265f;
+  font-size: 36px;
+  margin-bottom: 25px;
+}
+
+.sobre h3 {
+  color: #603b83;
+  margin-top: 30px;
+  margin-bottom: 12px;
+}
+
+.sobre p:not(.destaque) {
+  color: #69577a;
+  line-height: 1.8;
+  max-width: 750px;
+}
+
+.trajetoria {
+  background-color: #f1e9fa;
+  padding: 90px 10%;
+}
+
+.trajetoria > p:not(.destaque) {
+  color: #69577a;
+  margin-bottom: 35px;
+}
+
+.instituicoes {
+  display: flex;
+  gap: 25px;
+}
+
+.card {
+  flex: 1;
+  padding: 40px;
+  border-radius: 16px;
+}
+
+.card span {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.card h3 {
+  font-size: 42px;
+  margin: 25px 0;
+}
+
+.card p {
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.card button {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.sesi {
+  background-color: #dfd0ef;
+  color: #4e2d6b;
+}
+
+.sesi button {
+  color: #4e2d6b;
+}
+
+.senai {
+  background-color: #51336e;
+  color: white;
+}
+
+.senai button {
+  color: white;
+}
+
+.rodape {
+  background-color: #faf7ff;
+  padding: 30px;
+  text-align: center;
+  color: #69577a;
+}
+
+@media (max-width: 768px) {
+  .cabecalho,
+  .apresentacao,
+  .instituicoes {
+    flex-direction: column;
+  }
+
+  .cabecalho {
+    gap: 20px;
+  }
+
+  .cabecalho nav {
+    gap: 15px;
+  }
+
+  .apresentacao {
+    padding: 60px 8%;
+  }
+
+  .texto-apresentacao h1 {
+    font-size: 38px;
+  }
+
+  .foto {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .sobre,
+  .trajetoria {
+    padding: 60px 8%;
+  }
+
+  .card {
+    width: 100%;
+  }
+}
