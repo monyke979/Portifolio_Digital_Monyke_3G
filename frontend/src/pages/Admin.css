@@ -1,0 +1,93 @@
+.admin-pagina {
+  min-height: 100vh;
+  background-color: #f5effa;
+  color: #51336e;
+  padding: 30px;
+}
+
+.admin-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.admin-pagina button {
+  background-color: #7851a9;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.admin-pagina button:hover {
+  background-color: #51336e;
+}
+
+.admin-secao {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.admin-secao form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 600px;
+}
+
+.admin-secao input,
+.admin-secao select,
+.admin-secao textarea {
+  padding: 12px;
+  border: 1px solid #d4c4e5;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.admin-secao textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.admin-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  margin-top: 10px;
+  background-color: #f5effa;
+  border-radius: 8px;
+}
+
+.admin-item button {
+  margin: 4px;
+}
+.admin-imagens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-imagens img {
+  display: block;
+  width: 150px;
+  height: 110px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.admin-secao input, .admin-secao select, .admin-secao textarea {
+  box-sizing: border-box;
+  width: 100%;
+}
