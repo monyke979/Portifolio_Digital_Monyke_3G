@@ -21,6 +21,7 @@ Conteudo.belongsTo(Categoria, {
 });
 
 Conteudo.hasMany(Imagem, {
+  as: "imagens",
   foreignKey: "conteudo_id"
 });
 
