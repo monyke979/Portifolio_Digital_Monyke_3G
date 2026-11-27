@@ -1,12 +1,18 @@
+import { autenticar } from "../middlewares/authMiddleware.js";
+
 import { Router } from "express";
 import {
   criarCategoria,
-  listarCategorias
+  listarCategorias,
+  editarCategoria,
+  excluirCategoria
 } from "../controllers/categoriaController.js";
 
 const router = Router();
 
-router.post("/", criarCategoria);
 router.get("/", listarCategorias);
+router.post("/", autenticar, criarCategoria);
+router.put("/:id", autenticar, editarCategoria);
+router.delete("/:id", autenticar, excluirCategoria);
 
 export default router;
