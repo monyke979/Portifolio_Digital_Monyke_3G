@@ -4,7 +4,9 @@ import "./Sesi.css";
 function Instituicao({ nome, categoriaRaiz }) {
   const [categorias, setCategorias] = useState([]);
   const [conteudos, setConteudos] = useState([]);
-  const [selecionada, setSelecionada] = useState(categoriaRaiz);
+  const [areaId, setAreaId] = useState("");
+  const [periodoId, setPeriodoId] = useState("");
+  const [secaoId, setSecaoId] = useState("");
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
 
@@ -26,7 +28,7 @@ function Instituicao({ nome, categoriaRaiz }) {
         setCategorias(await respostaCategorias.json());
         setConteudos(await respostaConteudos.json());
 
-      } catch (erro) {
+      } catch {
         setErro("Não foi possível carregar os dados.");
       } finally {
         setCarregando(false);
@@ -36,47 +38,65 @@ function Instituicao({ nome, categoriaRaiz }) {
     carregarDados();
   }, []);
 
-  const categoriaAtual = categorias.find(
-    (categoria) => categoria.id === selecionada
+  const areas = categorias.filter(
+    c => c.categoria_pai_id === categoriaRaiz
+  );
+
+  const areaAtual = categorias.find(
+    c => c.id === areaId
   );
 
   const subcategorias = categorias.filter(
-    (categoria) => categoria.categoria_pai_id === selecionada
+    c => c.categoria_pai_id === areaId
   );
 
-  const bimestres = subcategorias.filter(
-    (categoria) => categoria.nome.includes("Bimestre")
-  );
+  const bimestres = subcategorias
+    .filter(c => c.nome.includes("Bimestre"))
+    .sort((a, b) => a.nome.localeCompare(b.nome));
 
   const secoesAnuais = subcategorias.filter(
-    (categoria) => !categoria.nome.includes("Bimestre")
+    c => !c.nome.includes("Bimestre")
+  );
+
+  const secoes = nome === "SENAI"
+    ? subcategorias
+    : periodoId === "anual"
+      ? secoesAnuais
+      : categorias.filter(
+          c => c.categoria_pai_id === periodoId
+        );
+
+  const periodoAtual = categorias.find(
+    c => c.id === periodoId
+  );
+
+  const secaoAtual = categorias.find(
+    c => c.id === secaoId
   );
 
   const trabalhos = conteudos.filter(
-    (conteudo) => conteudo.categoria_id === selecionada
+    c => c.categoria_id === secaoId
   );
 
-  const ehAreaSesi =
-    nome === "SESI" &&
-    categoriaAtual?.categoria_pai_id === categoriaRaiz;
+  function escolherArea(id) {
+    setAreaId(id);
+    setPeriodoId("");
+    setSecaoId("");
+  }
 
-  function exibirCategorias(lista, textoBotao) {
-    return (
-      <div className="areas">
-        {lista.map((categoria) => (
-          <div className="card-area" key={categoria.id}>
-            <h2>{categoria.nome}</h2>
+  function escolherPeriodo(id) {
+    setPeriodoId(id);
+    setSecaoId("");
+  }
 
-            <button
-              type="button"
-              onClick={() => setSelecionada(categoria.id)}
-            >
-              {textoBotao} →
-            </button>
-          </div>
-        ))}
-      </div>
-    );
+  function voltar() {
+    if (secaoId) {
+      setSecaoId("");
+    } else if (periodoId) {
+      setPeriodoId("");
+    } else {
+      escolherArea("");
+    }
   }
 
   if (carregando) {
@@ -90,82 +110,189 @@ function Instituicao({ nome, categoriaRaiz }) {
   return (
     <section className="pagina-sesi">
 
-      {selecionada !== categoriaRaiz && (
-        <button
-          className="botao-voltar"
-          type="button"
-          onClick={() =>
-            setSelecionada(
-              categoriaAtual?.categoria_pai_id ?? categoriaRaiz
-            )
-          }
-        >
-          ← Voltar
-        </button>
-      )}
-
-      <h1>
-        {selecionada === categoriaRaiz
-          ? `Minha trajetória no ${nome}`
-          : categoriaAtual?.nome}
-      </h1>
-
-      {selecionada === categoriaRaiz && (
-        <p>
-          Explore minhas atividades e aprendizados
-          {nome === "SESI"
-            ? " em cada área do conhecimento."
-            : " em cada unidade curricular."}
-        </p>
-      )}
-
-      {ehAreaSesi ? (
+      {!areaAtual ? (
         <>
-          <p>
-            Escolha um bimestre ou uma seção anual
-            para explorar os conteúdos.
-          </p>
+          <div className="introducao-instituicao">
+            <span>
+              {nome === "SESI"
+                ? "ENSINO MÉDIO"
+                : "CURSO TÉCNICO EM INFORMÁTICA"}
+            </span>
 
-          <h2 className="titulo-grupo">Bimestres</h2>
+            <h1>Minha trajetória no {nome}</h1>
 
-          {exibirCategorias(bimestres, "Explorar bimestre")}
+            <p>
+              Conheça os projetos, experiências e aprendizados
+              que fazem parte da minha formação acadêmica.
+            </p>
+          </div>
 
-          <h2 className="titulo-grupo">Seções anuais</h2>
+          <h2 className="titulo-grupo">
+            {nome === "SESI"
+              ? "Áreas do conhecimento"
+              : "Unidades curriculares"}
+          </h2>
 
-          {exibirCategorias(secoesAnuais, "Explorar seção")}
+          <div className="areas">
+            {areas.map(area => (
+              <article className="card-area" key={area.id}>
+                <h2>{area.nome}</h2>
+
+
+                <button
+                  type="button"
+                  onClick={() => escolherArea(area.id)}
+                >
+                  {nome === "SESI"
+                    ? "Explorar área"
+                    : "Explorar unidade"} →
+                </button>
+              </article>
+            ))}
+          </div>
         </>
       ) : (
-        exibirCategorias(
-          subcategorias,
-          selecionada === categoriaRaiz
-            ? nome === "SESI"
-              ? "Explorar área"
-              : "Explorar unidade"
-            : "Explorar seção"
-        )
-      )}
+        <>
+          <button
+            type="button"
+            className="botao-voltar"
+            onClick={voltar}
+          >
+            ← Voltar
+          </button>
 
-      <div className="trabalhos">
-        {trabalhos.map((conteudo) => (
-          <article className="card-trabalho" key={conteudo.id}>
-            <h2>{conteudo.titulo}</h2>
-            <p>{conteudo.descricao}</p>
+          <div className="caminho-navegacao">
+            <button onClick={() => escolherArea("")}>
+              {nome}
+            </button>
 
-            <div className="imagens-trabalho">
-              {(conteudo.imagens ?? []).map((imagem) => (
-                <img
-                  key={imagem.id}
-                  src={`http://localhost:3333${imagem.caminho}`}
-                  alt={conteudo.titulo}
-                />
-              ))}
+            <span> / </span>
+
+            <button onClick={() => escolherPeriodo("")}>
+              {areaAtual.nome}
+            </button>
+
+            {periodoId && (
+              <>
+                <span> / </span>
+
+                <button onClick={() => setSecaoId("")}>
+                  {periodoId === "anual"
+                    ? "Seções anuais"
+                    : periodoAtual?.nome}
+                </button>
+              </>
+            )}
+
+            {secaoAtual && (
+              <span> / {secaoAtual.nome}</span>
+            )}
+          </div>
+
+          <div className="cabecalho-area">
+            <span>MINHA TRAJETÓRIA NO {nome}</span>
+
+            <h1>{areaAtual.nome}</h1>
+
+            <p>
+              Atividades, projetos e experiências de aprendizagem.
+            </p>
+          </div>
+
+          {nome === "SESI" && (
+            <div className="painel-navegacao">
+              <h2>Período letivo</h2>
+
+              <div className="abas">
+                {bimestres.map(bimestre => (
+                  <button
+                    key={bimestre.id}
+                    className={
+                      periodoId === bimestre.id ? "ativo" : ""
+                    }
+                    onClick={() => escolherPeriodo(bimestre.id)}
+                  >
+                    {bimestre.nome}
+                  </button>
+                ))}
+
+                {secoesAnuais.length > 0 && (
+                  <button
+                    className={
+                      periodoId === "anual" ? "ativo" : ""
+                    }
+                    onClick={() => escolherPeriodo("anual")}
+                  >
+                    Seções anuais
+                  </button>
+                )}
+              </div>
             </div>
-          </article>
-        ))}
-      </div>
+          )}
 
-      {subcategorias.length === 0 && trabalhos.length === 0 && (
-        <p>Nenhum conteúdo cadastrado nesta seção.</p>
+          {(nome === "SENAI" || periodoId) && (
+            <div className="painel-navegacao">
+              <h2>
+                {periodoId === "anual"
+                  ? "Seções anuais"
+                  : periodoAtual?.nome || "Seções da unidade"}
+              </h2>
+
+              <div className="lista-secoes">
+                {secoes.map(secao => (
+                  <button
+                    key={secao.id}
+                    className={
+                      secaoId === secao.id ? "ativo" : ""
+                    }
+                    onClick={() => setSecaoId(secao.id)}
+                  >
+                    {secao.nome}
+                  </button>
+                ))}
+              </div>
+
+              {secoes.length === 0 && (
+                <p>Nenhuma seção cadastrada.</p>
+              )}
+            </div>
+          )}
+
+          {secaoAtual && (
+            <div className="trabalhos">
+              <h2 className="titulo-grupo">
+                {secaoAtual.nome}
+              </h2>
+
+              {trabalhos.map(conteudo => (
+                <article
+                  className="card-trabalho"
+                  key={conteudo.id}
+                >
+                  <h2>{conteudo.titulo}</h2>
+
+                  <p>{conteudo.descricao}</p>
+
+                  <div className="imagens-trabalho">
+                    {(conteudo.imagens ?? []).map(imagem => (
+                      <img
+                        key={imagem.id}
+                        src={`http://localhost:3333${imagem.caminho}`}
+                        alt={conteudo.titulo}
+                      />
+                    ))}
+                  </div>
+                </article>
+              ))}
+
+              {trabalhos.length === 0 && (
+                <div className="card-trabalho">
+                  <p>Nenhum conteúdo cadastrado nesta seção.</p>
+                </div>
+              )}
+            </div>
+          )}
+        </>
       )}
 
     </section>

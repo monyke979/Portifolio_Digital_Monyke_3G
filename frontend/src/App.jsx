@@ -66,7 +66,7 @@ function App() {
           <a href="#sobre">Sobre mim</a>
           <a href="#trajetoria">Trajetória</a>
 
-          <button onClick={() => navegar("login")}>
+          <button className="botao-admin" onClick={() => navegar("login")}>
             Administrador
           </button>
         </nav>
@@ -76,17 +76,14 @@ function App() {
         <section id="inicio" className="apresentacao">
           <div className="texto-apresentacao">
             <p className="destaque">
-              ENSINO MÉDIO + TÉCNICO
+              	SESI + SENAI — Turma de 2026
             </p>
 
             <h1>Meu Portfólio Acadêmico</h1>
 
             <p>
-              Olá! Sou Monyke, estudante do Ensino Médio
-              e do curso técnico em Informática.
-              Aqui compartilho os projetos, as experiências
-              e os aprendizados que fazem parte da
-              minha trajetória acadêmica.
+             Olá! Sou Monyke, estudante do 3º ano do Ensino Médio no SESI, integrado ao curso técnico em Informática pelo SENAI.
+              Criei este portfólio para registrar minha trajetória acadêmica, reunindo atividades, projetos e experiências que contribuíram para minha formação. Mais do que apresentar os trabalhos que desenvolvi, quero mostrar minha evolução, os desafios que enfrentei e os conhecimentos que construí ao longo dessa etapa.
             </p>
 
             <a href="#trajetoria" className="botao">
@@ -95,7 +92,7 @@ function App() {
           </div>
 
           <div className="foto">
-            <p>Minha foto</p>
+              <img src="Fotoinicio.jpeg" alt="Minha foto" className="foto-perfil"/>
           </div>
         </section>
 
@@ -105,17 +102,13 @@ function App() {
           <h2>Quem sou eu?</h2>
 
           <p>
-            Sou uma estudante que gosta de aprender coisas
-            novas, principalmente na área de tecnologia.
-            Também gosto de ler e assistir filmes e séries.
+          Sou Monyke, gosto de conhecer coisas novas e viver diferentes experiências. No meu tempo livre, gosto de ouvir música, assistir a filmes e passar tempo com as pessoas que gosto.
           </p>
 
           <h3>Meus objetivos</h3>
 
           <p>
-            Concluir minha formação com bons resultados,
-            desenvolver minhas habilidades e continuar
-            evoluindo tanto na escola quanto na área técnica.
+          Atualmente, estou concluindo o Ensino Médio e o curso técnico em Informática. Entre meus objetivos para o futuro, está ingressar na faculdade de Psicologia ou Medicina Veterinária, duas áreas pelas quais tenho interesse. Espero conquistar minha independência, crescer pessoal e profissionalmente e realizar meus objetivos.
           </p>
         </section>
 
